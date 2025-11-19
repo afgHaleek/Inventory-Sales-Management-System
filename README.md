@@ -199,105 +199,28 @@ This system follows the **MVC (Model–View–Controller) pattern**:
 
 # 📁 Project Structure
 
-├───.idea
-├───InventoryApplication
-│   ├───.idea
-│   │   └───inspectionProfiles
-│   ├───.mvn
-│   │   └───wrapper
-│   ├───invoices
-│   ├───src
-│   │   ├───main
-│   │   │   ├───java
-│   │   │   │   └───com
-│   │   │   │       └───daoudz
-│   │   │   │           └───InventoryApplication
-│   │   │   │               ├───config
-│   │   │   │               ├───controller
-│   │   │   │               ├───customValidation
-│   │   │   │               ├───dto
-│   │   │   │               ├───entity
-│   │   │   │               │   ├───productAndInventory
-│   │   │   │               │   ├───sale
-│   │   │   │               │   └───user
-│   │   │   │               ├───enums
-│   │   │   │               ├───exception
-│   │   │   │               ├───repository
-│   │   │   │               │   ├───activityLog
-│   │   │   │               │   ├───inventoryRepo
-│   │   │   │               │   ├───saleRepo
-│   │   │   │               │   └───userRepository
-│   │   │   │               ├───service
-│   │   │   │               ├───serviceImpl
-│   │   │   │               ├───user_service
-│   │   │   │               └───utilities
-│   │   │   └───resources
-│   │   │       ├───static
-│   │   │       │   ├───css
-│   │   │       │   ├───images
-│   │   │       │   └───js
-│   │   │       └───templates
-│   │   │           ├───admin
-│   │   │           ├───auth
-│   │   │           ├───category
-│   │   │           ├───layout
-│   │   │           ├───product
-│   │   │           ├───reports
-│   │   │           ├───sale
-│   │   │           └───users
-│   │   └───test
-│   │       └───java
-│   │           └───com
-│   │               └───daoudz
-│   │                   └───InventoryApplication
-│   └───target
-│       ├───classes
-│       │   ├───com
-│       │   │   └───daoudz
-│       │   │       └───InventoryApplication
-│       │   │           ├───config
-│       │   │           ├───controller
-│       │   │           ├───customValidation
-│       │   │           ├───dto
-│       │   │           ├───entity
-│       │   │           │   ├───productAndInventory
-│       │   │           │   ├───sale
-│       │   │           │   └───user
-│       │   │           ├───enums
-│       │   │           ├───exception
-│       │   │           ├───repository
-│       │   │           │   ├───activityLog
-│       │   │           │   ├───inventoryRepo
-│       │   │           │   ├───saleRepo
-│       │   │           │   └───userRepository
-│       │   │           ├───service
-│       │   │           ├───serviceImpl
-│       │   │           ├───user_service
-│       │   │           └───utilities
-│       │   ├───static
-│       │   │   ├───css
-│       │   │   ├───images
-│       │   │   └───js
-│       │   └───templates
-│       │       ├───admin
-│       │       ├───auth
-│       │       ├───category
-│       │       ├───layout
-│       │       ├───product
-│       │       ├───reports
-│       │       └───sale
-│       ├───generated-sources
-│       │   └───annotations
-│       ├───generated-test-sources
-│       │   └───test-annotations
-│       └───test-classes
-│           └───com
-│               └───daoudz
-│                   └───InventoryApplication
-├───invoices
-├───screenshots
-└───uploads
-└───images
+src/
+ ├── main/
+ │   ├── java/com/daoudz/InventoryApplication/
+ │   │      ├── config/              # Security, MVC, and other configurations
+ │   │      ├── controller/          # Web controllers (Admin, Product, Sales, Auth)
+ │   │      ├── customValidation/    # Custom form validators
+ │   │      ├── dto/                 # Data Transfer Objects
+ │   │      ├── entity/              # JPA entities (User, Role, Product, Sale, etc.)
+ │   │      ├── enums/               # Enum definitions
+ │   │      ├── exception/           # Custom exception handling
+ │   │      ├── repository/          # Spring Data JPA repositories
+ │   │      ├── service/             # Interfaces for business logic
+ │   │      ├── serviceImpl/         # Service implementations
+ │   │      ├── user_service/        # User-related services
+ │   │      └── utilities/           # Helper classes (e.g., token generators)
+ │   │
+ │   └── resources/
+ │          ├── static/              # CSS, JS, product images
+ │          └── templates/           # Thymeleaf pages (auth, admin, product, sale, etc.)
+ │
+ └── test/                            # Unit tests
+
 
 
 # ⚙️ Installation & Setup
@@ -334,3 +257,13 @@ app.upload.dir=uploads/images/
 
 # File uploads
 app.upload.dir=uploads/images/
+
+# 👨‍💻 Author
+
+**Daoud Shagiwal**  
+Dublin, Ireland  
+
+📧 Email: **daoud.shagiwal@yahoo.com**  
+🔗 LinkedIn: *https://www.linkedin.com/in/daoud-shagiwal-55a277360/*  
+🐙 GitHub: https://github.com/afgHaleek
+
