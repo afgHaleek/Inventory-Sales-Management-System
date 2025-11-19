@@ -198,7 +198,6 @@ private String handleProductListing(boolean archived,
     public String unarchiveProduct(@AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable String encodedId) {
         Long id = hashIdEncoder.decode(encodedId);
         productService.unarchiveProduct(id);
-        productService.archiveProduct(id);
         String productName = productService.getProductById(id).get().getName();
         activityLogService.log("Product " + productName + " has unarchived", userDetails.getUser());
         return "redirect:/products/archived";
