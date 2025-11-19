@@ -1,0 +1,108 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="title">
+    <title>Admin</title>
+</head>
+<body>
+
+<div th:fragment="content">
+    <form th:action="@{/admin/users}" method="get" class="space-y-6 mb-8" id="filterForm">
+        <!-- Header Row: Title, Search, Add Button -->
+        <div class="flex justify-between items-center gap-4">
+            <h1 class="text-3xl font-bold mb-4">User Management</h1>
+
+            <div class="flex items-center gap-4 w-2/3">
+                <!-- Search bar -->
+                <div class="relative flex-1">
+                    <input type="search" autocomplete="off" name="keyword" th:value="${keyword}" id="keywordSearch"
+                           class="w-full p-3 pl-10 text-base font-semibold placeholder-indigo-900 bg-white shadow border-2 border-indigo-900 outline-none rounded focus:border-indigo-500 transition"
+                           placeholder="Search Sales..." />
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa fa-search text-gray-600"></i>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="w-48 mr-2 lg:mr-0 lg:w-auto">
+                <a th:href="@{/admin/users/register}"  class="px-2 py-2 sm:text-sm bg-green-600 text-white font-medium rounded-md shadow hover:bg-green-700 transition">New User</a>
+            </div>
+        </div>
+    </form>
+
+
+    <!-- User Table - Desktop -->
+    <div class="hidden md:block overflow-x-auto bg-white rounded-lg shadow-md">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+            <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+            <tr>
+                <th class="px-4 py-3 text-left">ID</th>
+                <th class="px-4 py-3 text-left">Name</th>
+                <th class="px-4 py-3 text-left">Email</th>
+                <th class="px-4 py-3 text-left">Roles</th>
+                <th class="px-4 py-3 text-left">Status</th>
+                <th class="px-4 py-3 text-left">Actions</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+            <tr th:each="user, iterstat : ${users}" class="hover:bg-gray-50">
+                <td class="px-4 py-3" th:text="${iterstat.index + 1}">1</td>
+                <td class="px-4 py-3" th:text="${user.name}"></td>
+                <td class="px-4 py-3" th:text="${user.email}"></td>
+                <td class="px-4 py-3 space-x-1">
+                <span th:each="role : ${user.roles}"
+                      class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded"
+                      th:text="${role.name}">
+                </span>
+                </td>
+                <td class="px-4 py-3">
+                    <span th:if="${user.enabled}" class="text-green-600 font-medium">Enabled</span>
+                    <span th:if="${!user.enabled}" class="text-red-500 font-medium">Disabled</span>
+                </td>
+                <td class="px-4 py-3 space-x-2">
+                    <a th:href="@{/admin/users/edit/{id}(id=${@hashIdEncoder.encode(user.id)})}"
+                       class="text-blue-600 hover:underline">Edit</a>
+
+                    <a th:href="@{/admin/users/toggle-status/{id}(id=${@hashIdEncoder.encode(user.id)})}"
+                       th:text="${user.enabled ? 'Disable' : 'Enable'}"
+                       class="text-yellow-600 hover:underline"></a>
+
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Responsive Card View - Mobile -->
+    <div class="md:hidden space-y-4">
+        <div th:each="user : ${users}" class="bg-white p-4 rounded-lg shadow-md">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-lg font-semibold" th:text="${user.name}"></h2>
+                <span th:if="${user.enabled}" class="text-green-500 text-sm font-medium">Enabled</span>
+                <span th:if="${!user.enabled}" class="text-red-500 text-sm font-medium">Disabled</span>
+            </div>
+            <p class="text-sm text-gray-600 mb-1">
+                <strong>Email:</strong> <span th:text="${user.email}"></span>
+            </p>
+            <p class="text-sm text-gray-600 mb-2">
+                <strong>Roles:</strong>
+                <span th:each="role : ${user.roles}"
+                      class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded mr-1"
+                      th:text="${role.name}"></span>
+            </p>
+            <div class="flex space-x-4 text-sm">
+                <a th:href="@{/admin/users/edit/{id}(id=${@hashIdEncoder.encode(user.id)})}" class="text-blue-600 hover:underline">Edit</a>
+                <a th:href="@{/admin/users/toggle-status/{id}(id=${@hashIdEncoder.encode(user.id)})}"
+                   th:text="${user.enabled ? 'Disable' : 'Enable'}"
+                   class="text-yellow-600 hover:underline"></a>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+</body>
+</html>

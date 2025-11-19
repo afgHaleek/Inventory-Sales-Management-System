@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title></title>
+</head>
+<body>
+<!-- fragments/footer.html -->
+<footer th:fragment="footer" class="bg-gray-100 text-gray-600 border-t mt-10">
+    <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+
+        <div>
+            <h4 class="font-semibold text-gray-800" th:text="${appSettings.companyName}">Inventory Application</h4>
+            <p th:text="${appSettings.companyAddress}">123 Main Street</p>
+            <p>
+                <span class="font-medium">Phone:</span> <span th:text="${appSettings.companyPhone}">123-456-7890</span>
+            </p>
+            <p>
+                <span class="font-medium">Email:</span>
+                <a th:href="'mailto:' + ${appSettings.companyEmail}" th:text="${appSettings.companyEmail}" class="hover:underline text-blue-500">email@example.com</a>
+            </p>
+        </div>
+
+        <div class="md:col-span-1">
+            <h4 class="font-semibold text-gray-800 mb-1">Quick Links</h4>
+            <ul class="space-y-1">
+                <li><a href="/admin/dashboard" class="hover:underline hover:text-blue-600">Home</a></li>
+                <li><a href="/admin/products" class="hover:underline hover:text-blue-600">products</a></li>
+                <li><a href="/admin/sales" class="hover:underline hover:text-blue-600">Sales</a></li>
+                <li><a href="/admin/settings" class="hover:underline hover:text-blue-600">Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="md:col-span-1 flex flex-col justify-between">
+            <p th:if="${appSettings.footerText}" th:text="${appSettings.footerText}" class="mb-2">&copy; 2025 InventoryApp. Built with ❤️</p>
+            <p th:if="${appSettings.footerText2}" th:text="${appSettings.footerText2}"></p>
+            <p th:unless="${appSettings.footerText}" class="text-xs text-gray-500">&copy; 2025 InventoryApp. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

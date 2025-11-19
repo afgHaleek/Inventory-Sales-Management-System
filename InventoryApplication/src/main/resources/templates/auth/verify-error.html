@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Verification Failed</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div class="container">
+    <h2>Oops!</h2>
+    <p th:if="${error}" th:text="${error}">Verification failed. The token is invalid or has expired.</p>
+    <a href="/forgot-password">Try again</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="title">
+    <title>Reports</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="p-6" x-data="{
+    open: false,
+    modalType: '',
+    startDate: '',
+    endDate: '',
+    selectedCategory: '',
+    selectedProduct: '',
+    products: [],
+    categories: [],
+    isLoading: false,
+    error: null,
+
+    async openModal(type) {
+        this.modalType = type;
+        this.open = true;
+        this.selectedItem = '';
+        this.isLoading = true;
+        this.error = null;
+
+        try {
+            if (type === 'product') {
+                const res = await fetch('/products/all');
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                this.products = await res.json();
+            } else if (type === 'category') {
+                const res = await fetch('/admin/categories/all');
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                this.categories = await res.json();
+            }
+        } catch (err) {
+            console.error(err);
+            this.error = 'Failed to load data.';
+        } finally {
+            this.isLoading = false;
+        }
+    }
+}"
+
+    >
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">📊 Reports Dashboard</h1>
+
+        <!-- Product Reports Section -->
+        <div class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">🧾 Product Reports</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Report Card -->
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-red-500 text-3xl">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Low Stock Products</h3>
+                        <p class="text-gray-500 text-sm">Identify items that need restocking</p>
+                        <a href="/admin/reports/low-stock" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-red-700 text-3xl">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Out of Stock Products</h3>
+                        <p class="text-gray-500 text-sm">Show products that are completely out</p>
+                        <a href="/admin/reports/out-of-stock" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-blue-600 text-3xl">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Product Inventory Summary</h3>
+                        <p class="text-gray-500 text-sm">Current quantity of all products</p>
+                        <a href="/admin/reports/inventory-summary" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-purple-600 text-3xl">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Products by Category</h3>
+                        <p class="text-gray-500 text-sm">Products grouped by their category</p>
+                        <a href="/admin/reports/products-by-category" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Reports Section -->
+        <div class="mb-12">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">💰 Sales Reports</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-green-600 text-3xl">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Daily Sales Report</h3>
+                        <p class="text-gray-500 text-sm">Total sales for today</p>
+                        <a href="/admin/reports/sales/daily" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-blue-600 text-3xl">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Sales by Date Range</h3>
+                        <p class="text-gray-500 text-sm">Sales between two selected dates</p>
+                        <button @click="openModal('date-range')" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-indigo-600 text-3xl">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Sales by Product</h3>
+                        <p class="text-gray-500 text-sm">Sales grouped by product</p>
+                        <button @click="openModal('product')" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-yellow-500 text-3xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Top Selling Products</h3>
+                        <p class="text-gray-500 text-sm">Products with highest revenue</p>
+                        <a href="/admin/reports/sales/top-products" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-xl p-5 flex gap-4 items-start hover:shadow-lg transition">
+                    <div class="text-pink-500 text-3xl">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-800">Sales by Category</h3>
+                        <p class="text-gray-500 text-sm">Revenue grouped by category</p>
+                        <button @click="openModal('category')" type="button"  class="mt-2 inline-block text-sm text-blue-600 hover:underline">Generate Report</button>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+
+
+        <!-- 🔄 Reusable Modal for Product, Category, and Date Range -->
+        <div x-cloak>
+            <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50" x-show="open" x-transition>
+                <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+
+                    <!-- Modal Title -->
+                    <h2 class="text-xl font-semibold mb-4"
+                        x-text="modalType === 'product'
+                            ? 'Select Product'
+                            : modalType === 'category'
+                                ? 'Select Category'
+                                : 'Select Date Range'">
+                    </h2>
+
+                    <!-- Error Message -->
+                    <div x-show="error" class="mb-4 p-2 bg-red-100 text-red-700 rounded">
+                        <span x-text="error"></span>
+                    </div>
+
+                    <!-- Form -->
+                    <form
+                            x-show="modalType === 'product'"
+                            method="get"
+                            :action="`/admin/reports/sales/by-product/${selectedProduct}`"
+                            class="space-y-4"
+                            @submit="open = false"
+                    >
+                        <!-- Product Dropdown -->
+                        <div class="mb-4" x-show="modalType === 'product'">
+                            <label class="block text-sm font-medium text-gray-700" x-text="modalType === 'product' ? 'Product' : 'Category'"></label>
+
+                            <template x-if="isLoading">
+                                <div class="mt-1 w-full p-2 bg-gray-100 rounded text-center">Loading...</div>
+                            </template>
+
+                            <select
+                                    x-model="selectedProduct"
+                                    required
+                                    class="mt-1 w-full border px-3 py-2 rounded"
+                                    x-show="!isLoading"
+                            >
+                                <option value="">Select a Product</option>
+                                    <th:block th:each="product : ${products}" >
+                                        <option th:value="${@hashIdEncoder.encode(product.id)}" th:text="${product.name}"></option>
+                                    </th:block>
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex justify-end gap-2">
+                            <button type="button" @click="open = false" class="px-4 py-2 bg-gray-300 text-gray-800 rounded">
+                                Cancel
+                            </button>
+                            <button
+                                    type="submit"
+                                    class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition"
+                                    :disabled="!selectedProduct || isLoading"
+                            >
+                                <span x-show="!isLoading">Generate</span>
+                                <span x-show="isLoading">Loading...</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <form
+                            x-show="modalType === 'category'"
+                            method="get"
+                            :action="`/admin/reports/sales/by-category/${selectedCategory}`"
+                            @submit="open = false"
+                           >
+                        <div x-show="modalType === 'category'">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700">Category</label>
+                                <select
+                                        x-model="selectedCategory"
+                                        required
+                                        class="mt-1 w-full border px-3 py-2 rounded"
+                                >
+                                    <option value="">Select a category</option>
+                                    <th:block th:each="category : ${categories}">
+                                        <option th:value="${@hashIdEncoder.encode(category.id)}" th:text="${category.name}"></option>
+                                    </th:block>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-2">
+                            <button type="button" @click="open = false" class="px-4 py-2 bg-gray-300 text-gray-800 rounded">
+                                Cancel
+                            </button>
+                            <button
+                                    type="submit"
+                                    class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition"
+                                    :disabled="!selectedCategory || isLoading"
+                            >
+                                <span x-show="!isLoading">Generate</span>
+                                <span x-show="isLoading">Loading...</span>
+                            </button>
+                        </div>
+                    </form>
+
+
+                        <!-- Date Range Inputs -->
+                    <form
+                            x-show="modalType === 'date-range'"
+                            method="get"
+                            action="/admin/reports/sales-by-date-range"
+                            @submit="open = false"
+                           >
+                        <div x-show="modalType === 'date-range'">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700">Start Date</label>
+                                <input type="date" x-model="startDate" name="startDate" required class="mt-1 w-full border px-3 py-2 rounded" />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700">End Date</label>
+                                <input type="date" x-model="endDate" name="endDate" required class="mt-1 w-full border px-3 py-2 rounded" />
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-2">
+                            <button type="button" @click="open = false" class="px-4 py-2 bg-gray-300 text-gray-800 rounded">Cancel</button>
+                            <button
+                                    type="submit"
+                                    class="px-4 py-2 bg-blue-600 text-white rounded"
+                                    :disabled="!startDate || !endDate || isLoading"
+                            >
+                                Generate
+                            </button>
+                        </div>
+
+                        </form>
+
+
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+</div>
+</body>
+</html>

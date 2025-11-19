@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <title th:replace="${page} :: title">InventoryApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/loading.css}" />
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="h-screen bg-gray-100">
+
+
+
+
+<div th:replace="layout/header :: header"></div>
+<div class="flex h-full">
+    <div class="flex flex-1 overflow-hidden">
+
+        <!-- Sidebar -->
+        <div th:replace="layout/sidebar :: side"></div>
+
+<!--        flash notifications    -->
+        <div th:replace="layout/flashNotification :: flash"></div>
+        <!--    end of flash notifications    -->
+
+        <!-- Main content -->
+        <main id="main" class="flex-1 overflow-y-auto p-6 bg-gray-50">
+            <div th:replace="layout/loading :: loading"></div>
+
+            <div th:replace="~{${page} :: content}"></div>
+        </main>
+    </div>
+</div>
+
+
+
+
+
+    <div th:replace="layout/footer :: footer"></div>
+
+
+
+
+
+<script th:src="@{/js/sale-form.js}"></script> <!-- contains addRow, calculate, etc. -->
+<script th:src="@{/js/sale-list.js}"></script> <!-- contains addRow, calculate, etc. -->
+<script th:src="@{/js/loading.js}"></script> <!-- contains addRow, calculate, etc. -->
+<script th:src="@{/js/product-list.js}"></script> <!-- contains addRow, calculate, etc. -->
+<script th:src="@{/js/register.js}"></script> <!-- contains addRow, calculate, etc. -->
+<script th:src="@{/js/weeklyChart.js}"></script> <!-- contains addRow, calculate, etc. -->
+<script th:src="@{/js/sidebarScript.js}"></script> <!-- contains addRow, calculate, etc. -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:x-on="http://www.w3.org/1999/xhtml"
+      xmlns:sec="http://www.w3.org/1999/xhtml" lang="en">
+<head th:fragment="title">
+    <title>Sales List</title>
+</head>
+<body>
+<!-- sales-list.html -->
+<div th:fragment="content" class="p-6 max-w-7xl mx-auto">
+        <div>
+            <form th:action="@{/sale/list}" method="get" class="space-y-6" id="filterForm">
+                <!-- Header Row: Title, Search, Add Button -->
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">Sales List</h2>
+
+                    <div class="flex items-center gap-4 w-2/3">
+                        <!-- Search bar -->
+                        <div class="relative flex-1">
+                            <input type="search" autocomplete="off" name="keyword" th:value="${keyword}" id="keywordSearch"
+                                   class="w-full p-3 pl-10 text-base font-semibold placeholder-indigo-900 bg-white shadow border-2 border-indigo-900 outline-none rounded focus:border-indigo-500 transition"
+                                   placeholder="Search Sales..." />
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-search text-gray-600"></i>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <a th:href="@{/sale/new}"
+                       class="py-2 px-4 bg-blue-700 w-36 ml-4 hover:bg-blue-800 text-white font-bold rounded shadow">
+                        New Sale
+                    </a>
+                </div>
+
+                <!-- Filter Row -->
+                <div class="flex flex-wrap lg:flex-nowrap lg:justify-evenly gap-6 bg-white p-4 rounded-xl shadow-sm border items-end">
+                    <!-- Status Filter -->
+                    <select name="status" onchange="this.form.submit()" class="bg-blue-300 lg:w-1/4 rounded-md border-0 shadow-md p-2 px-5 focus:border-blue-500 focus:ring-blue-500 text-sm" th:value="${status}">
+                        <option value="">All</option>
+                        <option value="PAID" th:selected="${'PAID' == status}">Paid</option>
+                        <option value="CANCELLED" th:selected="${'CANCELLED' == status}">Cancelled</option>
+                        <option value="DRAFT" th:selected="${'DRAFT' == status}">Draft</option>
+                        <option value="REFUNDED" th:selected="${'REFUNDED' == status}">Refunded</option>
+                    </select>
+
+                    <!-- Sort Filter -->
+                    <select name="sort" onchange="this.form.submit()" class="bg-blue-300 lg:w-1/4 rounded-md border-0 shadow-md p-2 px-5 focus:border-blue-500 focus:ring-blue-500 text-sm" th:value="${sort}">
+                        <option value="">No Sort</option>
+                        <option value="newest" th:selected="${'newest' == sort}">Newest</option>
+                        <option value="oldest" th:selected="${'oldest' == sort}">Oldest</option>
+                        <option value="amountDesc" th:selected="${'amountDesc' == sort}">High to Low</option>
+                        <option value="amountAsc" th:selected="${'amountAsc' == sort}">Low to High</option>
+                    </select>
+
+                    <!-- Sale Date Filter -->
+                    <input type="date" onchange="this.form.submit()" name="saleDate"  th:value="${saleDate != null ? #temporals.format(saleDate, 'yyyy-MM-dd') : ''}" class="bg-blue-300 lg:w-1/4 rounded-md border-0 shadow-md p-2 px-5 focus:border-blue-500 focus:ring-blue-500 text-sm" />
+
+
+                    <a th:href="@{/sale/list}" class="text-sm font-semibold bg-blue-100 py-2 px-4 rounded-md text-indigo-600 hover:text-indigo-800" >Reset Filters</a>
+
+                </div>
+            </form>
+        </div>
+
+
+    <div th:if="${sales.totalElements == 0}" class="text-center mt-10 text-gray-600 text-lg">
+        <h2 colass="text-lg font-semibold text-indigo-700">No Sales Found</h2>
+    </div>
+
+
+    <!-- Grid Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <div th:each="sale : ${sales.getContent()}"
+             class="bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-200 transition-all duration-300 p-5 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-semibold text-indigo-700">
+                        Invoice #<span th:text="${sale.id}"></span>
+                    </h2>
+                    <span th:text="${sale.status}"
+                          class="text-xs px-2 py-1 rounded-full font-medium"
+                          th:classappend="${sale.status == 'PAID'} ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
+                    </span>
+                </div>
+
+                <div class="text-sm text-gray-500 mb-1">
+                    Customer: <span class="font-medium text-gray-700" th:text="${sale.customerName}">John Doe</span>
+                </div>
+
+                <div class="text-sm text-gray-500 mb-1">
+                    Date: <span th:text="${#temporals.format(sale.saleDate, 'dd MMM yyyy, HH:mm')}">4 Jul 2025</span>
+                </div>
+
+                <div class="text-sm text-gray-500 mb-1">
+                    Handled by: <span class="text-gray-700 font-medium" th:text="${sale.user.name}">Admin</span>
+                </div>
+
+                <div class="text-sm text-gray-500">
+                    Total: <span class="text-green-700 font-bold">€<span th:text="${sale.totalAmount}">150.00</span></span>
+                </div>
+            </div>
+            <div class="mt-4 flex justify-between gap-2">
+             <div>
+                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/sale/cancel/{id}(id=${@hashIdEncoder.encode(sale.id)})}"
+                   th:if="${sale.status.name() == 'DRAFT'}"
+                   onclick="return confirm('Are you sure you want to cancel this sale?')"
+                   class="inline-block text-xs text-white bg-red-600 px-3 py-1.5 rounded hover:bg-red-700 transition">
+                    Cancel
+                </a>
+
+                <!-- Make Paid Button -->
+                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/sale/pay/{id}(id=${@hashIdEncoder.encode(sale.id)})}"
+                   th:if="${sale.status.name() == 'DRAFT'}"
+                   class="inline-block text-xs text-white bg-green-600 px-3 py-1.5 rounded hover:bg-green-700 transition">
+                    Mark Paid
+                </a>
+
+                <!-- Refund Button -->
+                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/sale/refund/{id}(id=${@hashIdEncoder.encode(sale.id)})}"
+                   th:if="${sale.status.name() == 'PAID'}"
+                   class="inline-block text-xs text-white bg-yellow-600 px-3 py-1.5 rounded hover:bg-yellow-700 transition">
+                    Refund
+                </a>
+            </div>
+
+                <div>
+                    <a th:href="@{/sale/invoice/{id}(id=${@hashIdEncoder.encode(sale.id)})}"
+                       class="inline-block text-xs text-white bg-indigo-600 px-3 py-1.5 rounded hover:bg-indigo-700 transition">
+                        View Invoice
+                    </a>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="mt-8 w-full flex justify-between items-center text-sm text-gray-600">
+
+        <div>
+            <a th:if="${sales.hasPrevious()}"
+               th:href="@{/admin/sale/list(page=${sales.number - 1}, size=${sales.size}
+                       ,keyword=${keyword != null ? keyword : null}
+                       , status=${status != null ? status : null}
+                       , saleDate=${saleDate != null ? #temporals.format(saleDate, 'yyyy-MM-dd') : null}
+                       , sort=${sort != null ? sort : null})}"
+               class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 transition">Previous</a>
+        </div>
+
+
+        <div>
+            Page <span th:text="${sales.number + 1}"></span> of <span th:text="${sales.totalPages}"></span>
+        </div>
+
+
+        <div>
+            <a th:if="${sales.hasNext()}"
+               th:href="@{/admin/sale/list(page=${sales.number + 1}, size=${sales.size}
+                       ,keyword=${keyword != null ? keyword : null}
+                       , status=${status != null ? status : null}
+                       , saleDate=${saleDate != null ? #temporals.format(saleDate, 'yyyy-MM-dd') : null}
+                       , sort=${sort != null ? sort : null})}"
+               class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 transition">Next</a>
+        </div>
+
+
+    </div>
+</div>
+
+
+</body>
+</html>

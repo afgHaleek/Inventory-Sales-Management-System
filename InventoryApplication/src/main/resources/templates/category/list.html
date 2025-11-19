@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="title">
+    <title>Category Management</title>
+</head>
+<body >
+
+<th:block th:fragment="content">
+
+
+
+    <h1 class="text-xl font-bold text-blue-800 mb-6">Category Management</h1>
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between">
+
+
+        <div th:replace="category/category-form :: category-form"></div>
+
+
+        <div th:if="${categoryPage.totalElements > 0}" class="flex-1 md:ml-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div th:each="category : ${categoryPage.content}"
+             class="bg-white shadow-md rounded-lg p-4 hover:shadow-lg transition flex flex-col h-full">
+            <h2 class="text-xl font-semibold text-gray-800" th:text="${category.name}" ></h2>
+            <p class="text-gray-600 mt-2 flex-grow" th:text="${category.description}"></p>
+
+            <div class="mt-4 flex justify-between">
+                <a th:href="@{/admin/categories/edit/{id}(id=${@hashIdEncoder.encode(category.id)})}"
+                   class="text-blue-600 hover:underline">Edit</a>
+                <a th:href="@{/admin/categories/delete/{id}(id=${@hashIdEncoder.encode(category.id)})}"
+                   onclick="return confirm('Are you sure?')"
+                   class="text-red-600 hover:underline">Delete</a>
+            </div>
+        </div>
+        </div>
+
+
+    </div>
+
+
+
+    <div class="mt-4 flex justify-center space-x-2">
+        <a th:if="${categoryPage.hasPrevious()}"
+           th:href="@{/admin/categories(page=${categoryPage.number - 1}, size=${categoryPage.size})}"
+           class="px-3 py-1 bg-gray-200 rounded">Previous</a>
+
+        <span th:if="${categoryPage.totalElements > 0}" th:text="${categoryPage.number + 1}"></span>
+
+        <a th:if="${categoryPage.hasNext()}"
+           th:href="@{/admin(page=${categoryPage.number + 1}, size=${categoryPage.size})}"
+           class="px-3 py-1 bg-gray-200 rounded">Next</a>
+    </div>
+
+
+
+
+
+
+</th:block>
+</body>
+</html>

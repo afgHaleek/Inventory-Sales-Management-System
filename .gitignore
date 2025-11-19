@@ -1,0 +1,43 @@
+# -----------------------------------------
+#   Java / Maven / Spring Boot Ignore
+# -----------------------------------------
+
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+logs/
+
+# Spring Boot
+*.jar
+*.war
+*.zip
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / Credentials
+.env
+application.properties
+src/main/resources/application.properties
+application.yml
+
+# Upload Directory (your logos/images)
+uploads/
+upload/
+public/uploads/
+
+# Node modules (if any frontend)
+node_modules/
+
+# Backup / misc
+*.bak
+*.tmp

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+
+<!-- Header -->
+<header class="bg-white shadow p-4 flex justify-between items-center">
+
+    <div class="flex space-x-4 items-center">
+        <button id="open-sidebar"  class=" cursor-pointer text-4xl  p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+        <div class="flex items-center">
+            <img th:if="${appSettings.logoFileName}" th:src="'/images/' + ${appSettings.logoFileName}" alt="Company Logo" class="w-12 h-12">
+            <h1 class="text-xl font-bold" th:text="${appSettings.companyName}" >InventoryApp</h1>
+        </div>
+    </div>
+
+    <!-- Hamburger (mobile only) -->
+
+
+    <div class="flex items-center space-x-4">
+        <!-- Archive Icon with Count Badge -->
+        <div th:if="${archivedProductsCount != null}" class="relative mr-5">
+            <a th:href="@{/products/archived}">
+                <i class="fa-solid fa-box-archive text-gray-600 text-xl"></i>
+                <span th:if="${archivedProductsCount > 0}"
+                      th:text="${archivedProductsCount}"
+                      class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">
+            </span>
+            </a>
+        </div>
+
+        <!-- Current User Name -->
+        <div class="flex items-center">
+            <span class="text-gray-600 text-xl mr-2"><i class="fa-solid fa-user"></i></span>
+            <span class="text-gray-600 mr-4" th:if="${currentUser}" th:text="${currentUser.name}" ></span>
+        </div>
+
+        <!-- Logout -->
+        <a href="/logout" class="text-red-600 font-semibold hover:underline">Logout</a>
+    </div>
+
+
+</header>
+
+</body>
+</html>

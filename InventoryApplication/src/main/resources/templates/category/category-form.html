@@ -1,0 +1,41 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Product Form</title>
+</head>
+<body>
+<div th:fragment="category-form">
+
+
+    <div class=" items-center p-4 mt-4 w-full mx-auto">
+
+
+
+        <h2 class="text-2xl font-bold mb-6" >Add Category</h2>
+
+        <form th:action="@{/admin/categories/save}" th:object="${categoryDto}" method="post">
+            <input type="hidden" th:field="*{id}"  />
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <!-- Category Name -->
+            <div class="mb-6">
+                <label class="block mb-2 font-extrabold">Category Name</label>
+                <input th:field="*{name}"  class="inline-block w-full p-4 text-lg font-extrabold placeholder-indigo-900 bg-white shadow border-2 border-indigo-900 rounded" type="text" placeholder="Enter Category Name" required>
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"   class="text-red-600 text-sm"></p>
+            </div>
+
+            <div class="mb-6">
+                <label class="block mb-2 font-extrabold">Category Description</label>
+                <input  th:field="*{description}" class="inline-block w-full p-4 text-lg font-extrabold placeholder-indigo-900 bg-white shadow border-2 border-indigo-900 rounded" type="text" placeholder="Enter Category Description" required>
+                <p  th:if="${#fields.hasErrors('description')}" th:errors="*{description}"  class=" text-red-600 text-sm"></p>
+            </div>
+
+            <button type="submit" class="inline-block w-full py-4 px-6 mb-6 text-center text-lg leading-6 text-white font-extrabold bg-indigo-800 hover:bg-indigo-900 border-3 border-indigo-900 shadow rounded transition duration-200">
+                Save Category
+            </button>
+
+        </form>
+    </div>
+
+
+</div>
+</body>
+</html>

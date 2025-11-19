@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<body>
+<th:block th:fragment="side">
+    <!-- Sidebar -->
+    <div id="sidebar"
+         class="fixed top-0 w-[250px] h-screen bg-indigo-700 text-white flex flex-col shadow-lg
+            transform -translate-x-full transition-transform duration-500 ease-in-out z-50 ">
+        <div  id="close-sidebar" class="p-6 flex justify-end">
+            <i class="fa-solid fa-rectangle-xmark text-3xl cursor-pointer"></i>
+        </div>
+
+        <nav class="p-4 space-y-4 ">
+            <a th:href="@{/dashboard}" class="block cursor-pointer hover:bg-white hover:text-indigo-700 p-2 rounded" th:classappend="${currentPage} == '/admin/dashboard' ? 'bg-white text-indigo-700' : ''" >
+                <i class="fa-solid fa-table-columns mr-2 text-xl text-white"></i>
+                <span>Dashboard </span>
+            </a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/admin/users}" class="block cursor-pointer hover:bg-white hover:text-indigo-700 p-2 rounded" th:classappend="${currentPage} == '/admin/users' ? 'bg-white text-indigo-700' : ''">
+                <i class="fa-solid fa-users mr-2 text-xl text-white"></i>
+                <span >  Users </span>
+            </a>
+            <a th:href="@{/products}" class="block cursor-pointer hover:bg-white hover:text-indigo-700 p-2 rounded" th:classappend="${currentPage} == '/admin/products' ? 'bg-white text-indigo-700' : ''">
+                <i class="fa-brands fa-product-hunt mr-2 text-xl text-white"></i>
+                <span> Products</span>
+            </a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/admin/categories}" class="block cursor-pointer hover:bg-white hover:text-indigo-700 p-2 rounded" th:classappend="${currentPage} == '/admin/categories' ? 'bg-white text-indigo-700' : ''">
+                <i class="fa-solid fa-layer-group mr-2 text-xl text-white"></i>
+                <span>Categories </span>
+            </a>
+            <a th:href="@{/sale/list}" class="block cursor-pointer hover:bg-white hover:text-indigo-700 p-2 rounded" th:classappend="${currentPage} == '/admin/sale' ? 'bg-white text-indigo-700' : ''">
+                <i class="fas fa-cart-shopping mr-2 text-xl text-white"></i>
+                <span>Sales</span>
+            </a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/admin/reports}" class="block cursor-pointer hover:bg-white hover:text-indigo-700 p-2 rounded" th:classappend="${currentPage} == '/admin/reports' ? 'bg-white text-indigo-700' : ''">
+                <i class="fas fa-chart-line mr-2 text-xl text-white"></i>
+                <span>Reports</span>
+            </a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/admin/settings}" class="block cursor-pointer hover:bg-white hover:text-indigo-700 p-2 rounded" th:classappend="${currentPage} == '/admin/settings' ? 'bg-white text-indigo-700' : ''">
+                <i class="fa-solid fa-gear mr-2 text-xl text-white"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+</th:block>
+
+
+</body>
+</html>

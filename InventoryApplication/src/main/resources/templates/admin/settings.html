@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>App Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body >
+<div th:fragment="content" class="bg-gray-50 h-screen w-ful text-gray-800">
+
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h1 class="text-3xl font-bold mb-8 text-center">Application Settings</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Current Settings View -->
+            <div class="bg-white rounded-2xl shadow p-6">
+                <h2 class="text-xl font-semibold border-b pb-3 mb-4">Current Settings</h2>
+                <ul class="space-y-3 text-sm">
+                    <li><strong>Company Name:</strong> <span th:text="${appSettings.companyName}"></span></li>
+                    <li><strong>Address:</strong> <span th:text="${appSettings.companyAddress}"></span></li>
+                    <li><strong>Phone:</strong> <span th:text="${appSettings.companyPhone}"></span></li>
+                    <li><strong>Email:</strong> <span th:text="${appSettings.companyEmail}"></span></li>
+                    <li><strong>Currency Symbol:</strong> <span th:text="${appSettings.currencySymbol}"></span></li>
+                    <li><strong>Stock Alerts:</strong> <span th:text="${appSettings.enableStockAlerts ? 'Enabled' : 'Disabled'}"></span></li>
+                    <li><strong>Date Format:</strong> <span th:text="${appSettings.dateFormat}"></span></li>
+                    <li><strong>Footer Text 1:</strong> <span th:text="${appSettings.footerText}"></span></li>
+                    <li><strong>Footer Text 2:</strong> <span th:text="${appSettings.footerText2}"></span></li>
+                </ul>
+
+                <div class="mt-6">
+                    <p class="font-medium mb-2">Current Logo:</p>
+                    <img th:src="@{'/images/' + ${appSettings.logoFileName}}" alt="Logo" class="w-36 h-36 object-contain border rounded p-2 bg-gray-50 shadow" />
+                </div>
+            </div>
+
+            <!-- Update Form -->
+            <div class="bg-white rounded-2xl shadow p-6">
+                <h2 class="text-xl font-semibold border-b pb-3 mb-4">Edit Settings</h2>
+
+                <form th:action="@{/admin/settings/update}" method="post" th:object="${settingsDto}" enctype="multipart/form-data" class="space-y-5 text-sm">
+
+                    <div>
+                        <label class="block font-medium mb-1">Company Name</label>
+                        <input type="text" name="companyName" th:field="*{companyName}" class="w-full border px-3 py-2 rounded-md shadow-sm" />
+                        <span th:if="${#fields.hasErrors('companyName')}" th:errors="*{companyName}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Company Address</label>
+                        <input type="text" name="companyAddress" th:field="*{companyAddress}" class="w-full border px-3 py-2 rounded-md shadow-sm" />
+                        <span th:if="${#fields.hasErrors('companyAddress')}" th:errors="*{companyAddress}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Phone Number</label>
+                        <input type="text" name="companyPhone" th:field="*{companyPhone}" class="w-full border px-3 py-2 rounded-md shadow-sm" />
+                        <span th:if="${#fields.hasErrors('companyPhone')}" th:errors="*{companyPhone}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Email Address</label>
+                        <input type="email" name="companyEmail" th:field="*{companyEmail}" class="w-full border px-3 py-2 rounded-md shadow-sm" />
+                        <span th:if="${#fields.hasErrors('companyEmail')}" th:errors="*{companyEmail}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Currency Symbol</label>
+                        <input type="text" name="currencySymbol" th:field="*{currencySymbol}" class="w-full border px-3 py-2 rounded-md shadow-sm" />
+                        <span th:if="${#fields.hasErrors('currencySymbol')}" th:errors="*{currencySymbol}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <input type="checkbox" name="enableStockAlerts" th:field="*{enableStockAlerts}" class="w-4 h-4" />
+                        <label class="text-sm">Enable Stock Alerts</label>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Date Format</label>
+                        <input type="text" name="dateFormat" th:field="*{dateFormat}" class="w-full border px-3 py-2 rounded-md shadow-sm" />
+                        <span th:if="${#fields.hasErrors('dateFormat')}" th:errors="*{dateFormat}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Footer Text 1</label>
+                        <textarea name="footerText" rows="3" class="w-full border px-3 py-2 rounded-md shadow-sm resize-y"
+                                  th:field="*{footerText}"></textarea>
+                        <span th:if="${#fields.hasErrors('footerText')}" th:errors="*{footerText}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Footer Text 2</label>
+                        <input type="text" name="footerText2" th:field="*{footerText2}" class="w-full border px-3 py-2 rounded-md shadow-sm" />
+                        <span th:if="${#fields.hasErrors('footerText2')}" th:errors="*{footerText2}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label class="block font-medium mb-1">Upload Logo</label>
+                        <input type="file" name="logoFile" th:field="*{logoFileName}" accept="image/*" class="w-full bg-gray-50 p-2 border rounded-md text-sm" />
+                        <span th:if="${#fields.hasErrors('logoFileName')}" th:errors="*{logoFileName}" class="text-red-500 text-sm mt-1"></span>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md font-semibold shadow">
+                            Update Settings
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

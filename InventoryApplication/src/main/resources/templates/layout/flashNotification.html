@@ -1,0 +1,26 @@
+<th:block th:fragment="flash">
+    <div x-data="{show: true}"
+         x-init="setTimeout(() => show = false, 5000)"
+         x-show="show"
+         th:if="${success != null or error != null or info != null}"
+         class="fixed top-24 right-5 z-50">
+
+        <!-- Success -->
+        <div th:if="${success != null}"
+             class="bg-green-500 text-sm text-white px-4 py-2 rounded shadow-md mb-2">
+            <p th:text="${success}"></p>
+        </div>
+
+        <!-- Error -->
+        <div th:if="${error != null}"
+             class="bg-red-500 text-sm text-white px-4 py-2 rounded shadow-md mb-2">
+            <p th:text="${error}"></p>
+        </div>
+
+        <!-- Info -->
+        <div th:if="${info != null}"
+             class="bg-blue-500 text-sm text-white px-4 py-2 rounded shadow-md mb-2">
+            <p th:text="${info}"></p>
+        </div>
+    </div>
+</th:block>
